@@ -377,6 +377,85 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sprint-flash.ko { color: var(--coral); }
 .choice small { font: 500 .72rem var(--body); opacity: .6; }
 
+/* ---------- Solfeo: partituras ---------- */
+.score { display: grid; gap: .5rem; width: 100%; min-width: 0; }
+.sc-system { display: block; width: 100%; height: auto; overflow: visible; }
+.sc-line, .sc-bar, .sc-ledger { stroke: var(--ink); stroke-width: 1.1; fill: none; }
+.sc-ledger { stroke-width: 1.5; }
+.sc-final { fill: var(--ink); }
+.sc-clef { font: 50px 'Noto Music', serif; fill: var(--ink); }
+.sc-ts { fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: butt; }
+.sc-tsbar { stroke: var(--ink); stroke-width: 2; }
+.sc-num { font: 700 26px var(--display); fill: var(--ink); text-anchor: middle; }
+.sc-mnum { font: 600 11px var(--body); fill: #9a8666; text-anchor: end; }
+.sc-head.solid { fill: var(--ink); }
+.sc-head.open { fill: var(--paper); stroke: var(--ink); stroke-width: 1.7; }
+.sc-stem { stroke: var(--ink); stroke-width: 1.5; }
+.sc-dot, .sc-restbar, .sc-fdot { fill: var(--ink); }
+.sc-rest4 { font: 40px 'Noto Music', serif; fill: var(--ink); text-anchor: middle; }
+.sc-tie, .sc-ferm { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.sc-acc { font: 22px 'Noto Music', serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.sc-name { font: 600 12px var(--body); fill: #6f5a3f; text-anchor: middle; }
+.sc-hit { fill: transparent; }
+.sc-ev { cursor: pointer; outline: none; }
+.sc-ev:focus-visible .sc-hit { stroke: var(--amber); stroke-width: 1.5; fill: rgba(240, 162, 59, .1); }
+.sc-ev:hover .sc-hit { fill: rgba(240, 162, 59, .12); }
+.sc-ev.start .sc-hit { fill: rgba(47, 95, 158, .12); }
+.sc-ev.start .sc-name { fill: #2f5f9e; }
+.sc-ev.playing .sc-hit { fill: rgba(240, 162, 59, .22); }
+.sc-ev.playing .sc-head.solid { fill: #c56a00; }
+.sc-ev.playing .sc-head.open { fill: #f6d9a8; stroke: #c56a00; }
+.sc-ev.playing .sc-stem { stroke: #c56a00; }
+.sc-ev.playing .sc-name { fill: #c56a00; font-weight: 700; }
+.sc-ev.playing .sc-restbar, .sc-ev.playing .sc-rest4, .sc-ev.playing .sc-dot { fill: #c56a00; }
+
+/* ---------- Solfeo: vistas ---------- */
+.solfeo-progress { grid-template-columns: 1fr auto; align-items: center; }
+.solfeo-progress .meter { margin-top: .6rem; max-width: 420px; }
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; }
+.lesson-card { position: relative; text-align: left; background: #130e0a; border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem .9rem 3.4rem; display: grid; gap: .15rem; min-height: 4.6rem; transition: border-color .15s, transform .15s; }
+.lesson-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+.lesson-card.done { border-color: rgba(108, 194, 176, .5); }
+.lesson-n { position: absolute; left: .9rem; top: .55rem; font: italic 500 1.9rem/1 var(--display); color: var(--amber); }
+.lesson-title { font: 500 1.02rem/1.25 var(--display); }
+.lesson-meta { font-size: .78rem; color: var(--muted); }
+.lesson-check { position: absolute; right: .7rem; top: .6rem; color: var(--teal); font-weight: 700; }
+.lesson { gap: 1.1rem; }
+.lesson-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.btn-ghost.is-done { border-color: var(--teal); color: var(--teal); }
+.score-paper { padding: .5rem .7rem; justify-items: stretch; overflow-x: hidden; }
+.player-bar { display: grid; grid-template-columns: auto minmax(200px, 1fr); gap: .9rem 1.4rem; align-items: center; }
+.play-btn.on { background: var(--coral); color: #2b0a03; }
+.tempo { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; }
+.tempo input[type=range] { width: 100%; accent-color: var(--amber); }
+.bpm-out { font-size: .85rem; color: var(--muted); white-space: nowrap; min-width: 7.5rem; text-align: right; }
+.checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }
+.check { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--muted); cursor: pointer; }
+.check input { width: 1.05rem; height: 1.05rem; accent-color: var(--amber); }
+.start-row { display: flex; gap: 1rem; align-items: center; min-height: 1.4rem; font-size: .9rem; }
+.lesson-tip { background: rgba(240, 162, 59, .08); border-left: 3px solid var(--amber); padding: .6rem 1rem; border-radius: 0 10px 10px 0; font-size: .95rem; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 1rem; }
+.th { padding: 0; gap: 0; }
+.th > summary { cursor: pointer; padding: 1.1rem 1.4rem; list-style: none; }
+.th > summary::-webkit-details-marker { display: none; }
+.th > summary h2 { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.th > summary h2::after { content: '+'; font: 400 1.6rem/1 var(--body); color: var(--amber); }
+.th[open] > summary h2::after { content: '–'; }
+.th-body { display: grid; gap: .9rem; padding: 0 1.4rem 1.4rem; }
+.th-body ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.th-body h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.two-col > div { display: grid; gap: .7rem; align-content: start; min-width: 0; }
+.mini-score { display: grid; gap: .5rem; justify-items: start; min-width: 0; }
+.mini-score .paper { width: 100%; max-width: 640px; padding: .3rem .6rem; justify-items: stretch; }
+.fig-row { display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) auto; gap: .8rem 1.2rem; align-items: center; padding: .8rem 0; border-top: 1px solid var(--line); }
+.fig-name { display: grid; gap: .15rem; font-size: .9rem; }
+.fig-vals { display: grid; gap: .3rem; font-size: .85rem; }
+.fig-vals small { display: inline-block; min-width: 2.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; }
+.fig-note { grid-column: 1 / -1; font-size: .85rem; }
+.aires { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .6rem; }
+.aire { display: flex; justify-content: space-between; align-items: center; gap: .6rem; background: #130e0a; border: 1px solid var(--line); border-radius: 12px; padding: .6rem .8rem; font-size: .92rem; }
+
 /* ---------- Móvil ---------- */
 @media (max-width: 760px) {
   .hero, .keys-top, .read-top { grid-template-columns: 1fr; }
@@ -391,6 +470,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .chord-row { grid-template-columns: repeat(4, 1fr); }
   .build { grid-template-columns: repeat(4, 1fr); }
   .session-title { display: none; }
+  .player-bar { grid-template-columns: 1fr; }
+  .solfeo-progress { grid-template-columns: 1fr; }
+  .fig-row { grid-template-columns: 1fr; }
+  .th > summary { padding: 1rem; } .th-body { padding: 0 1rem 1rem; }
+  .score-paper { padding: .4rem .3rem; }
+  #nav a { padding: .45rem .5rem; font-size: .8rem; }
   .sprint-stage .paper { width: min(100%, 290px); }
   .sprint-stage { gap: .8rem; }
   .ex-card.wide { grid-column: auto; }

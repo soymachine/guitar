@@ -4,12 +4,14 @@ import { homeView } from './views/home.js';
 import { fretboardView } from './views/fretboard-view.js';
 import { keysView } from './views/keys-view.js';
 import { readingView } from './views/reading-view.js';
+import { solfeoView } from './views/solfeo-view.js';
 
 const ROUTES = [
   { path: '', label: 'Inicio', view: homeView },
   { path: 'diapason', label: 'Diapasón', view: fretboardView },
   { path: 'tonalidades', label: 'Tonalidades', view: keysView },
   { path: 'lectura', label: 'Lectura', view: readingView },
+  { path: 'solfeo', label: 'Solfeo', view: solfeoView },
 ];
 
 const view = document.getElementById('view');

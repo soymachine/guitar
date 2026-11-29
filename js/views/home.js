@@ -3,6 +3,7 @@ import { store, dayKey } from '../store.js';
 import { mixedQuestion, micOff, FB_UNIVERSE, READ_UNIVERSE, KEYS_UNIVERSE } from '../questions.js';
 import { createFretboard } from '../fretboard.js';
 import { createMicMonitor } from '../micmonitor.js';
+import { doneCount, lessonCount } from './solfeo-view.js';
 import { micStart } from '../mic.js';
 import { runSession, onLeave } from '../quiz.js';
 
@@ -35,14 +36,14 @@ function micTest() {
   return h('div', {}, btn, box);
 }
 
-function areaCard(href, kicker, title, text, mastery) {
+function areaCard(href, kicker, title, text, mastery, unit = 'dominado') {
   const pct = Math.round(mastery * 100);
   return h('a', { class: 'area-card', href },
     h('span', { class: 'eyebrow' }, kicker),
     h('h3', {}, title),
     h('p', {}, text),
     h('div', { class: 'meter', role: 'img', 'aria-label': `Dominio ${pct}%` }, h('i', { style: `width:${pct}%` })),
-    h('span', { class: 'meter-label' }, pct ? `${pct}% dominado` : 'Sin empezar'));
+    h('span', { class: 'meter-label' }, pct ? `${pct}% ${unit}` : 'Sin empezar'));
 }
 
 export function homeView(view) {
@@ -91,7 +92,8 @@ export function homeView(view) {
       h('section', { class: 'areas' },
         areaCard('#diapason', '01 · Diapasón', 'Cada nota, en cada traste', 'Explora el mástil, nombra posiciones y encuentra notas — con ratón o tocando tu guitarra.', store.areaMastery(FB_UNIVERSE)),
         areaCard('#tonalidades', '02 · Tonalidades', 'Escalas mayores y menores', 'Círculo de quintas interactivo, armaduras, relativos y los acordes de cada tonalidad.', store.areaMastery(KEYS_UNIVERSE)),
-        areaCard('#lectura', '03 · Lectura', 'Del pentagrama al mástil', 'Trucos, ejercicios de velocidad y frases para leer en clave de sol y llevarlo al mástil.', store.areaMastery(READ_UNIVERSE))),
+        areaCard('#lectura', '03 · Lectura', 'Del pentagrama al mástil', 'Trucos, ejercicios de velocidad y frases para leer en clave de sol y llevarlo al mástil.', store.areaMastery(READ_UNIVERSE)),
+        areaCard('#solfeo', '04 · Solfeo', 'El método de Eslava', 'Lecciones de solfeo con sonido, tempo y metrónomo: lee el ritmo y la melodía, y síguelos en el mástil.', doneCount() / lessonCount(), 'estudiado')),
 
       h('section', { class: 'card' },
         h('div', { class: 'card-head' },
