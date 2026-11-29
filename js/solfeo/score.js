@@ -87,7 +87,7 @@ export function createScore({ onNote } = {}) {
       const mw = nm.w * stretch;
       drawMeasure(svg, nm, x, mw, m, sys, j);
       x += mw;
-      barline(svg, x, top, bottomLine, nm.ms.n === lesson.measures.length);
+      barline(svg, x, top, bottomLine, nm.ms.n === lesson.measures.length, nm.ms.double);
     });
     if (k > 0) svg.append(s('text', { x: sys.x0 + 3, y: top - 10, class: 'sc-mnum' }, String(sys.measures[0].ms.n)));
     // ligaduras que cruzan el sistema
@@ -111,9 +111,11 @@ export function createScore({ onNote } = {}) {
     }
   }
 
-  function barline(svg, x, top, bottom, final) {
+  function barline(svg, x, top, bottom, final, double) {
     if (final) {
       svg.append(s('line', { x1: x - 5, x2: x - 5, y1: top, y2: bottom, class: 'sc-bar' }), s('rect', { x: x - 2.5, y: top, width: 4, height: bottom - top, class: 'sc-final' }));
+    } else if (double) {
+      svg.append(s('line', { x1: x - 3.5, x2: x - 3.5, y1: top, y2: bottom, class: 'sc-bar' }), s('line', { x1: x, x2: x, y1: top, y2: bottom, class: 'sc-bar' }));
     } else svg.append(s('line', { x1: x, x2: x, y1: top, y2: bottom, class: 'sc-bar' }));
   }
 

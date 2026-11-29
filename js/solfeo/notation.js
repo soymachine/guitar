@@ -1,6 +1,6 @@
 // Formato de texto de las lecciones de solfeo y su interpretación.
 //
-//   compases separados por "|"; en cada compás, figuras separadas por espacios.
+//   compases separados por "|" ("||" = doble barra); en cada compás, figuras separadas por espacios.
 //   nota:    <letra><octava><duración>[.][~][^]     p. ej.  c4h  g4q.  d5w~  e4h^
 //   silencio: r<duración>[.]                          p. ej.  rw  rh  rq
 //   duración: w redonda · h blanca · q negra · e corchea · s semicorchea
@@ -39,8 +39,14 @@ export function parseLesson(src, meterKey) {
   const events = [];
   let t = 0;
 
-  src.split('|').map((s) => s.trim()).filter(Boolean).forEach((chunk, m) => {
-    const measure = { n: m + 1, events: [], dur: 0 };
+  const parts = src.split(/(\|\|?)/); // contenido, separador, contenido, separador…
+  const chunks = [];
+  for (let k = 0; k < parts.length; k += 2) {
+    const text = parts[k].trim();
+    if (text) chunks.push({ text, double: parts[k + 1] === '||' });
+  }
+  chunks.forEach(({ text: chunk, double }, m) => {
+    const measure = { n: m + 1, events: [], dur: 0, double };
     for (const tok of chunk.split(/\s+/)) {
       const ev = parseToken(tok);
       if (!ev) { problems.push(`compás ${m + 1}: figura no válida «${tok}»`); continue; }

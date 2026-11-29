@@ -434,6 +434,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .check input { width: 1.05rem; height: 1.05rem; accent-color: var(--amber); }
 .start-row { display: flex; gap: 1rem; align-items: center; min-height: 1.4rem; font-size: .9rem; }
 .lesson-tip { background: rgba(240, 162, 59, .08); border-left: 3px solid var(--amber); padding: .6rem 1rem; border-radius: 0 10px 10px 0; font-size: .95rem; }
+.lesson-warning { background: rgba(234, 106, 80, .09); border-left: 3px solid var(--coral); padding: .6rem 1rem; border-radius: 0 10px 10px 0; font-size: .92rem; color: var(--muted); }
+.lesson-warning b { color: var(--cream); }
 .lesson-nav { display: flex; justify-content: space-between; gap: 1rem; }
 .th { padding: 0; gap: 0; }
 .th > summary { cursor: pointer; padding: 1.1rem 1.4rem; list-style: none; }

@@ -55,11 +55,12 @@ export function createPlayer({ onEvent, onEnd } = {}) {
     });
 
     if (o.metronome) {
+      const starts = new Set(parsed.measures.map((ms) => ms.events[0].t)); // acento en el primer pulso de cada compás
       times.forEach((tm) => {
         const e = events[tm.i];
         const scale = e.fermata ? 2 : 1;
         for (let u = Math.ceil(e.t / meter.beat - 1e-9) * meter.beat; u < e.t + e.dur - 1e-9; u += meter.beat) {
-          cancels.push(scheduleClick(tm.at + (u - e.t) * spu * scale, u % meter.len === 0));
+          cancels.push(scheduleClick(tm.at + (u - e.t) * spu * scale, starts.has(u)));
         }
       });
     }

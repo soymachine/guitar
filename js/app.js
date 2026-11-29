@@ -16,7 +16,11 @@ const ROUTES = [
 
 const view = document.getElementById('view');
 const nav = document.getElementById('nav');
-nav.append(...ROUTES.map((r) => h('a', { href: `#${r.path || 'inicio'}`, 'data-path': r.path }, r.label)));
+nav.append(...ROUTES.map((r) => h('a', {
+  href: `#${r.path || 'inicio'}`, 'data-path': r.path,
+  // pulsar la sección en la que ya estás (p. ej. desde dentro de una lección) vuelve a su inicio
+  onclick: (ev) => { if (location.hash.replace(/^#\/?/, '') === (r.path || 'inicio')) { ev.preventDefault(); route(); } },
+}, r.label)));
 
 function route() {
   const path = location.hash.replace(/^#\/?/, '');

@@ -46,7 +46,7 @@ function lessonsTab(host, rerender) {
         h('span', { class: 'lesson-meta' }, `${meterText(parseLesson(l.src, l.meter).meter)}${l.aire ? ` · ${l.aire}` : ''}${plays[l.n] ? ` · ${plays[l.n]}×` : ''}`),
         done[l.n] ? h('span', { class: 'lesson-check', 'aria-label': 'Estudiada' }, '✓') : null))));
     }),
-    h('p', { class: 'muted center' }, `Hay ${total} lecciones disponibles de las 58 de la primera parte. El resto se irá añadiendo.`),
+    h('p', { class: 'muted center' }, `Hay ${total} lecciones disponibles de las 58 de la primera parte (hasta la 26). Las siguientes se irán añadiendo.`),
   );
 }
 
@@ -178,6 +178,7 @@ function openLesson(host, n, back) {
           check('Ver en el mástil', 'solfeo.fb', () => st.fb, (v) => { st.fb = v; fbBox.hidden = !v; if (v) showOnFretboard(parsed.events[st.start]); else fb.clear(); }))),
       h('p', { class: 'start-row' }, startLabel, resetBtn),
       lesson.tip ? h('p', { class: 'lesson-tip' }, lesson.tip) : null,
+      lesson.warning ? h('p', { class: 'lesson-warning', role: 'note' }, h('b', {}, 'Revisa esta lección con tu libro. '), lesson.warning) : null,
       fbBox,
       h('p', { class: 'muted' }, 'Pulsa una nota para oírla y empezar desde ella. Barra espaciadora: reproducir o parar. Tapa los nombres para leer de verdad.'),
       h('div', { class: 'lesson-nav' },
