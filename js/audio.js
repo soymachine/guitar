@@ -42,10 +42,7 @@ export function pluckSamples(freq, sampleRate, seconds = 2.4) {
   return { samples: out, trueFreq: sampleRate / (period + 0.5) };
 }
 
-export function playMidi(midi, when = 0, gain = 1) {
-  if (!store.settings.sound) return;
-  const ac = audioCtx();
-  if (!ac) return;
+function pluckEntry(ac, midi) {
   let entry = cache.get(midi);
   if (!entry) {
     const freq = midiFreq(midi);
@@ -55,6 +52,14 @@ export function playMidi(midi, when = 0, gain = 1) {
     entry = { buf, rate: freq / trueFreq }; // corrige la afinación del periodo entero
     cache.set(midi, entry);
   }
+  return entry;
+}
+
+export function playMidi(midi, when = 0, gain = 1) {
+  if (!store.settings.sound) return;
+  const ac = audioCtx();
+  if (!ac) return;
+  const entry = pluckEntry(ac, midi);
   const src = ac.createBufferSource();
   src.buffer = entry.buf;
   src.playbackRate.value = entry.rate;
@@ -93,4 +98,44 @@ export function blip(ok) {
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
   o.connect(g).connect(master);
   o.start(t); o.stop(t + 0.26);
+}
+
+/**
+ * Programa una nota en un instante exacto del reloj de audio (segundos de AudioContext),
+ * que se corta al terminar su duración. Devuelve una función para cancelarla.
+ */
+export function scheduleNote(midi, at, dur, gain = 0.9) {
+  if (!store.settings.sound) return () => {};
+  const ac = audioCtx();
+  if (!ac) return () => {};
+  const entry = pluckEntry(ac, midi);
+  const src = ac.createBufferSource();
+  src.buffer = entry.buf;
+  src.playbackRate.value = entry.rate;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(gain, at);
+  const end = at + Math.max(0.08, dur);
+  g.gain.setValueAtTime(gain, Math.max(at, end - 0.03));
+  g.gain.exponentialRampToValueAtTime(0.0008, end + 0.12); // amortigua para que se oiga cuándo acaba la figura
+  src.connect(g).connect(master);
+  src.start(at);
+  src.stop(end + 0.2);
+  return () => { try { src.stop(); } catch { /* ya parada */ } };
+}
+
+/** Clic de metrónomo en un instante del reloj de audio. */
+export function scheduleClick(at, accent = false) {
+  if (!store.settings.sound) return () => {};
+  const ac = audioCtx();
+  if (!ac) return () => {};
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'square';
+  o.frequency.value = accent ? 1560 : 1040;
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(accent ? 0.16 : 0.1, at + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + 0.045);
+  o.connect(g).connect(master);
+  o.start(at);
+  o.stop(at + 0.06);
+  return () => { try { o.stop(); } catch { /* ya parado */ } };
 }
